@@ -1,0 +1,341 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+.header {
+    background: linear-gradient(120deg, #123c69, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.header p {
+    margin-top: 5px;
+    color: #dbeafe;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 35px auto;
+}
+
+.form-section,
+.bill-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #123c69;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.generate-btn,
+.download-btn,
+.print-btn {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.generate-btn {
+    width: 100%;
+    background: #2563eb;
+    margin-top: 25px;
+}
+
+.generate-btn:hover,
+.download-btn:hover {
+    background: #1d4ed8;
+}
+
+.bill-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.bill-tag {
+    background: #dcfce7;
+    color: #166534;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.bill-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.bill-top h3 {
+    color: #123c69;
+}
+
+.bill-top p {
+    color: #64748b;
+}
+
+.bill-number {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #cbd5e1;
+    margin: 18px 0;
+}
+
+.bill-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    overflow-wrap: anywhere;
+}
+
+.table-heading {
+    margin: 25px 0 12px;
+    font-size: 17px;
+    color: #123c69;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 400px;
+}
+
+th,
+td {
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #eff6ff;
+    color: #123c69;
+}
+
+.total-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.total-box strong {
+    color: #15803d;
+    font-size: 26px;
+}
+
+.thank-you {
+    text-align: center;
+    color: #64748b;
+    margin-top: 25px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.download-btn {
+    background: #15803d;
+}
+
+.print-btn {
+    background: #475569;
+}
+
+.download-btn:hover {
+    background: #166534;
+}
+
+.print-btn:hover {
+    background: #334155;
+}
+
+footer {
+    background: #123c69;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    font-size: 14px;
+}
+
+/* Tablet and mobile responsive design */
+@media (max-width: 650px) {
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .form-section,
+    .bill-section {
+        padding: 20px 15px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .bill-details {
+        grid-template-columns: 1fr;
+    }
+
+    .bill-top {
+        flex-direction: column;
+    }
+
+    .bill-number {
+        text-align: left;
+    }
+
+    .bill-heading {
+        flex-wrap: wrap;
+    }
+
+    .total-box strong {
+        font-size: 22px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .action-buttons button {
+        width: 100%;
+    }
+}
+
+/* PDF and printed bill layout */
+@media print {
+    body {
+        background: white;
+    }
+
+    .header,
+    footer,
+    .form-section,
+    .bill-heading,
+    .action-buttons {
+        display: none !important;
+    }
+
+    .container {
+        width: 100%;
+        margin: 0;
+    }
+
+    .bill-section {
+        display: block !important;
+        box-shadow: none;
+        padding: 10px;
+    }
+
+    #billContent {
+        display: block;
+    }
+
+    table {
+        min-width: 0;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}

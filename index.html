@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Bill Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">⚡ Electricity Bill Generator</div>
+        <p>Smart Electricity Billing System</p>
+    </header>
+
+    <main class="container">
+
+        <section class="form-section">
+            <h2>Customer Information</h2>
+            <p class="subtitle">Enter customer and meter details below.</p>
+
+            <form id="billForm">
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <label>Customer Name</label>
+                        <input type="text" id="customerName"
+                               placeholder="Enter customer name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Customer ID</label>
+                        <input type="text" id="customerId"
+                               placeholder="Enter customer ID" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Meter Number</label>
+                        <input type="text" id="meterNumber"
+                               placeholder="Enter meter number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Billing Month</label>
+                        <input type="month" id="billingMonth" required>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label>Customer Address</label>
+                        <textarea id="address" rows="3"
+                                  placeholder="Enter full address" required></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Previous Meter Reading</label>
+                        <input type="number" id="previousReading"
+                               min="0" step="any" placeholder="Previous reading" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Current Meter Reading</label>
+                        <input type="number" id="currentReading"
+                               min="0" step="any" placeholder="Current reading" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="generate-btn">
+                    Generate Electricity Bill
+                </button>
+
+            </form>
+        </section>
+
+        <section class="bill-section" id="billSection" hidden>
+
+            <div class="bill-heading">
+                <h2>Electricity Bill</h2>
+                <span class="bill-tag">GENERATED BILL</span>
+            </div>
+
+            <div id="billContent">
+
+                <div class="bill-top">
+                    <div>
+                        <h3>⚡ ELECTRICITY DEPARTMENT</h3>
+                        <p>Domestic Electricity Billing</p>
+                    </div>
+                    <div class="bill-number">
+                        <strong>Bill No.</strong>
+                        <span id="billNumber"></span>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="bill-details">
+                    <div>
+                        <p><strong>Customer Name:</strong> <span id="showName"></span></p>
+                        <p><strong>Customer ID:</strong> <span id="showId"></span></p>
+                        <p><strong>Meter Number:</strong> <span id="showMeter"></span></p>
+                    </div>
+                    <div>
+                        <p><strong>Billing Month:</strong> <span id="showMonth"></span></p>
+                        <p><strong>Address:</strong> <span id="showAddress"></span></p>
+                    </div>
+                </div>
+
+                <h3 class="table-heading">Electricity Consumption Details</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Previous Reading</th>
+                            <th>Current Reading</th>
+                            <th>Units Consumed</th>
+                        </tr>
+                        <tr>
+                            <td id="showPrevious"></td>
+                            <td id="showCurrent"></td>
+                            <td id="showUnits"></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3 class="table-heading">Bill Calculation</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Units Slab</th>
+                            <th>Rate</th>
+                            <th>Amount</th>
+                        </tr>
+                        <tr>
+                            <td>0–100 Units</td>
+                            <td>₹3 / Unit</td>
+                            <td id="slab1"></td>
+                        </tr>
+                        <tr>
+                            <td>101–200 Units</td>
+                            <td>₹5 / Unit</td>
+                            <td id="slab2"></td>
+                        </tr>
+                        <tr>
+                            <td>201–300 Units</td>
+                            <td>₹7 / Unit</td>
+                            <td id="slab3"></td>
+                        </tr>
+                        <tr>
+                            <td>Above 300 Units</td>
+                            <td>₹8 / Unit</td>
+                            <td id="slab4"></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="total-box">
+                    <span>Total Electricity Bill</span>
+                    <strong id="totalAmount"></strong>
+                </div>
+
+                <p class="thank-you">
+                    Thank you for using our Electricity Bill Generator.
+                </p>
+
+            </div>
+
+            <div class="action-buttons">
+                <button type="button" id="downloadBtn" class="download-btn">
+                    Download PDF
+                </button>
+                <button type="button" onclick="window.print()" class="print-btn">
+                    Print Bill
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Electricity Bill Generator | College Minor Project</p>
+    </footer>
+
+    <!-- PDF generation library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
